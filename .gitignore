@@ -1,0 +1,8 @@
+# Rust build output
+target/
+
+# Advent of Code puzzle inputs
+input
+
+# Generated program output
+out.txt
