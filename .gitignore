@@ -1,11 +1,6 @@
-# Rust build output
 target/
-
-# Cabal build output
-dist-newstyle/
-
-# Advent of Code puzzle inputs
 input
-
-# Generated program output
 out.txt
+
+.direnv/
+dist-newstyle/
