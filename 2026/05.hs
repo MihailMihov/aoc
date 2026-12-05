@@ -1,6 +1,5 @@
 import Data.Char (isDigit)
 import Data.IntSet qualified as IntSet
-import Data.List (nub)
 import Numeric (showOct)
 import Text.ParserCombinators.ReadP
 
@@ -37,7 +36,7 @@ buttons = sepBy button skipSpaces <* skipSpaces <* eof
 parseInput :: String -> [Button]
 parseInput s = case readP_to_S buttons s of
   [(bs, "")] -> bs
-  other -> error "parse failed"
+  _ -> error "parse failed"
 
 apply :: Button -> Int -> Int
 apply (Append a) n = n * 10 + a
@@ -67,8 +66,8 @@ main :: IO ()
 main = do
   bs <- parseInput <$> readFile "05.txt"
 
-  let numbers = bfs1 bs 3
-  print (IntSet.foldl' (+) 0 numbers)
+  let numbers1 = bfs1 bs 3
+  print (IntSet.foldl' (+) 0 numbers1)
 
-  let numbers = bfs2 bs
-  print (IntSet.foldl' (+) 0 numbers)
+  let numbers2 = bfs2 bs
+  print (IntSet.foldl' (+) 0 numbers2)
