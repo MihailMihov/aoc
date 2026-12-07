@@ -18,8 +18,11 @@
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
           packages = [
-            pkgs.ghc
+            (pkgs.haskellPackages.ghcWithPackages (hp: [
+              hp.sbv
+            ]))
             pkgs.haskell-language-server
+            pkgs.z3
           ];
         };
       });
